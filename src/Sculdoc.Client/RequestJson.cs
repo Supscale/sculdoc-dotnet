@@ -161,6 +161,62 @@ internal static class RequestJson
 		}
 	});
 
+	// The terms of a draft changed (session 92): only the options set are written, the others stay as they are.
+	public static byte[] SignEnvelopeUpdate(SignEnvelopeUpdate o) => Write(w =>
+	{
+		if (o.TitleOption.IsSet && o.Title is { } title) w.WriteString("title", title);
+		if (o.MessageOption.IsSet) NullableString(w, "message", o.Message);
+		if (o.SigningOrderOption.IsSet && o.SigningOrder is { } order)
+			w.WriteString("signingOrder", Generated.Model.SignEnvelopeUpdate.SigningOrderEnumToJsonValue(order));
+		if (o.LocaleOption.IsSet && o.Locale is { } locale)
+			w.WriteString("locale", Generated.Model.SignEnvelopeUpdate.LocaleEnumToJsonValue(locale));
+		if (o.ExpiresInDaysOption.IsSet && o.ExpiresInDays is { } days) w.WriteNumber("expiresInDays", days);
+		if (o.ReminderDaysOption.IsSet && o.ReminderDays is { } reminders)
+		{
+			w.WriteStartArray("reminderDays");
+			foreach (var day in reminders) w.WriteNumberValue(day);
+			w.WriteEndArray();
+		}
+		if (o.RecipientsOption.IsSet && o.Recipients is { } recipients)
+		{
+			w.WriteStartArray("recipients");
+			foreach (var r in recipients) SignRecipientUpdate(w, r);
+			w.WriteEndArray();
+		}
+		if (o.DocumentTypeOption.IsSet)
+			NullableString(w, "documentType",
+				o.DocumentType is { } type ? Generated.Model.SignEnvelopeUpdate.DocumentTypeEnumToJsonValue(type) : null);
+		if (o.DocumentCountryOption.IsSet)
+			NullableString(w, "documentCountry",
+				o.DocumentCountry is { } country ? Generated.Model.SignEnvelopeUpdate.DocumentCountryEnumToJsonValue(country) : null);
+		if (o.LevelAcknowledgedOption.IsSet && o.LevelAcknowledged is { } acknowledged) w.WriteBoolean("levelAcknowledged", acknowledged);
+		if (o.KeepDocumentsOption.IsSet && o.KeepDocuments is { } keep) w.WriteBoolean("keepDocuments", keep);
+	});
+
+	private static void SignRecipientUpdate(Utf8JsonWriter w, SignRecipientUpdate r)
+	{
+		w.WriteStartObject();
+		if (r.IdOption.IsSet && r.Id is { } id) w.WriteString("id", id);
+		w.WriteString("name", r.Name);
+		w.WriteString("email", r.Email);
+		if (r.KeyOption.IsSet && r.Key is { } key) w.WriteString("key", key);
+		if (r.PhoneOption.IsSet) NullableString(w, "phone", r.Phone);
+		if (r.RoleOption.IsSet && r.Role is { } role) w.WriteString("role", SignRoleValueConverter.ToJsonValue(role));
+		if (r.RoutingOrderOption.IsSet && r.RoutingOrder is { } routing) w.WriteNumber("routingOrder", routing);
+		if (r.VerificationsOption.IsSet && r.Verifications is { } verifications)
+		{
+			w.WriteStartArray("verifications");
+			foreach (var v in verifications) w.WriteStringValue(SignVerificationKindValueConverter.ToJsonValue(v));
+			w.WriteEndArray();
+		}
+		if (r.PresetOption.IsSet && r.Preset is { } preset) w.WriteString("preset", SignPresetValueConverter.ToJsonValue(preset));
+		if (r.PhoneSourceOption.IsSet)
+			NullableString(w, "phoneSource", r.PhoneSource is { } source ? SignPhoneSourceValueConverter.ToJsonValue(source) : null);
+		if (r.LevelOption.IsSet && r.Level is { } level)
+			w.WriteString("level", Generated.Model.SignRecipientUpdate.LevelEnumToJsonValue(level));
+		w.WriteEndObject();
+	}
+
 	private static void SignRecipient(Utf8JsonWriter w, SignRecipientInput r)
 	{
 		w.WriteStartObject();

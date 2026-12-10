@@ -78,6 +78,19 @@ public class SignTests
 	}
 
 	[Fact]
+	public async Task ChangesADraftBeforeItIsSent()
+	{
+		var handler = new FakeHandler(_ => Json(Envelope + Placement + "}"));
+		using var client = FakeHandler.Client(handler);
+		await client.Sign.UpdateAsync("env_1", new SignEnvelopeUpdate(title: "Devis v2",
+			recipients: new List<SignRecipientUpdate> { new("Ada", "ada@example.com", id: "rcp_1") }), TestContext.Current.CancellationToken);
+		var (request, body) = handler.Seen.Single();
+		Assert.Equal(HttpMethod.Patch, request.Method);
+		Assert.Equal("https://api.test/v1/sign/envelopes/env_1", request.RequestUri!.ToString());
+		Assert.Equal("""{"title":"Devis v2","recipients":[{"id":"rcp_1","name":"Ada","email":"ada@example.com"}]}""", body);
+	}
+
+	[Fact]
 	public async Task CreatesAnEnvelopeFromAPdfUploadedAsMultipart()
 	{
 		var handler = new FakeHandler(_ => Json(Envelope + Placement + "}", HttpStatusCode.Created));

@@ -265,6 +265,14 @@ namespace Sculdoc.Client.Generated.Client
                 return SignEnvelopePlacedDocument.SourceEnumToJsonValue(signEnvelopePlacedDocumentSourceEnum);
             if (obj is SignEnvelopeStatus signEnvelopeStatus)
                 return SignEnvelopeStatusValueConverter.ToJsonValue(signEnvelopeStatus);
+            if (obj is SignEnvelopeUpdate.SigningOrderEnum signEnvelopeUpdateSigningOrderEnum)
+                return SignEnvelopeUpdate.SigningOrderEnumToJsonValue(signEnvelopeUpdateSigningOrderEnum);
+            if (obj is SignEnvelopeUpdate.LocaleEnum signEnvelopeUpdateLocaleEnum)
+                return SignEnvelopeUpdate.LocaleEnumToJsonValue(signEnvelopeUpdateLocaleEnum);
+            if (obj is SignEnvelopeUpdate.DocumentTypeEnum signEnvelopeUpdateDocumentTypeEnum)
+                return SignEnvelopeUpdate.DocumentTypeEnumToJsonValue(signEnvelopeUpdateDocumentTypeEnum);
+            if (obj is SignEnvelopeUpdate.DocumentCountryEnum signEnvelopeUpdateDocumentCountryEnum)
+                return SignEnvelopeUpdate.DocumentCountryEnumToJsonValue(signEnvelopeUpdateDocumentCountryEnum);
             if (obj is SignEvent.TypeEnum signEventTypeEnum)
                 return SignEvent.TypeEnumToJsonValue(signEventTypeEnum);
             if (obj is SignEventActor.TypeEnum signEventActorTypeEnum)
@@ -311,6 +319,8 @@ namespace Sculdoc.Client.Generated.Client
                 return SignRecipientInput.LevelEnumToJsonValue(signRecipientInputLevelEnum);
             if (obj is SignRecipientStatus signRecipientStatus)
                 return SignRecipientStatusValueConverter.ToJsonValue(signRecipientStatus);
+            if (obj is SignRecipientUpdate.LevelEnum signRecipientUpdateLevelEnum)
+                return SignRecipientUpdate.LevelEnumToJsonValue(signRecipientUpdateLevelEnum);
             if (obj is SignRole signRole)
                 return SignRoleValueConverter.ToJsonValue(signRole);
             if (obj is SignVerification.VerdictEnum signVerificationVerdictEnum)

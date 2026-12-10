@@ -68,114 +68,119 @@ namespace Sculdoc.Client.Generated.Model
             EnvelopeCreated = 1,
 
             /// <summary>
+            /// Enum EnvelopeUpdated for value: envelope.updated
+            /// </summary>
+            EnvelopeUpdated = 2,
+
+            /// <summary>
             /// Enum EnvelopeSent for value: envelope.sent
             /// </summary>
-            EnvelopeSent = 2,
+            EnvelopeSent = 3,
 
             /// <summary>
             /// Enum RecipientNotified for value: recipient.notified
             /// </summary>
-            RecipientNotified = 3,
+            RecipientNotified = 4,
 
             /// <summary>
             /// Enum RecipientViewed for value: recipient.viewed
             /// </summary>
-            RecipientViewed = 4,
+            RecipientViewed = 5,
 
             /// <summary>
             /// Enum RecipientConsented for value: recipient.consented
             /// </summary>
-            RecipientConsented = 5,
+            RecipientConsented = 6,
 
             /// <summary>
             /// Enum RecipientOtpSent for value: recipient.otp_sent
             /// </summary>
-            RecipientOtpSent = 6,
+            RecipientOtpSent = 7,
 
             /// <summary>
             /// Enum RecipientPhoneEntered for value: recipient.phone_entered
             /// </summary>
-            RecipientPhoneEntered = 7,
+            RecipientPhoneEntered = 8,
 
             /// <summary>
             /// Enum RecipientOtpVerified for value: recipient.otp_verified
             /// </summary>
-            RecipientOtpVerified = 8,
+            RecipientOtpVerified = 9,
 
             /// <summary>
             /// Enum RecipientOtpBlocked for value: recipient.otp_blocked
             /// </summary>
-            RecipientOtpBlocked = 9,
+            RecipientOtpBlocked = 10,
 
             /// <summary>
             /// Enum RecipientOtpUnblocked for value: recipient.otp_unblocked
             /// </summary>
-            RecipientOtpUnblocked = 10,
+            RecipientOtpUnblocked = 11,
 
             /// <summary>
             /// Enum RecipientSignatureCaptured for value: recipient.signature_captured
             /// </summary>
-            RecipientSignatureCaptured = 11,
+            RecipientSignatureCaptured = 12,
 
             /// <summary>
             /// Enum RecipientSigned for value: recipient.signed
             /// </summary>
-            RecipientSigned = 12,
+            RecipientSigned = 13,
 
             /// <summary>
             /// Enum RecipientSignatureApplied for value: recipient.signature_applied
             /// </summary>
-            RecipientSignatureApplied = 13,
+            RecipientSignatureApplied = 14,
 
             /// <summary>
             /// Enum RecipientDeclined for value: recipient.declined
             /// </summary>
-            RecipientDeclined = 14,
+            RecipientDeclined = 15,
 
             /// <summary>
             /// Enum RecipientReassigned for value: recipient.reassigned
             /// </summary>
-            RecipientReassigned = 15,
+            RecipientReassigned = 16,
 
             /// <summary>
             /// Enum RecipientAttested for value: recipient.attested
             /// </summary>
-            RecipientAttested = 16,
+            RecipientAttested = 17,
 
             /// <summary>
             /// Enum RecipientLinkIssued for value: recipient.link_issued
             /// </summary>
-            RecipientLinkIssued = 17,
+            RecipientLinkIssued = 18,
 
             /// <summary>
             /// Enum EnvelopeReminded for value: envelope.reminded
             /// </summary>
-            EnvelopeReminded = 18,
+            EnvelopeReminded = 19,
 
             /// <summary>
             /// Enum EnvelopeDeclined for value: envelope.declined
             /// </summary>
-            EnvelopeDeclined = 19,
+            EnvelopeDeclined = 20,
 
             /// <summary>
             /// Enum EnvelopeCanceled for value: envelope.canceled
             /// </summary>
-            EnvelopeCanceled = 20,
+            EnvelopeCanceled = 21,
 
             /// <summary>
             /// Enum EnvelopeExpired for value: envelope.expired
             /// </summary>
-            EnvelopeExpired = 21,
+            EnvelopeExpired = 22,
 
             /// <summary>
             /// Enum EnvelopeCompleted for value: envelope.completed
             /// </summary>
-            EnvelopeCompleted = 22,
+            EnvelopeCompleted = 23,
 
             /// <summary>
             /// Enum EnvelopeDocumentsDeleted for value: envelope.documents_deleted
             /// </summary>
-            EnvelopeDocumentsDeleted = 23
+            EnvelopeDocumentsDeleted = 24
         }
 
         /// <summary>
@@ -188,6 +193,9 @@ namespace Sculdoc.Client.Generated.Model
         {
             if (value.Equals("envelope.created"))
                 return TypeEnum.EnvelopeCreated;
+
+            if (value.Equals("envelope.updated"))
+                return TypeEnum.EnvelopeUpdated;
 
             if (value.Equals("envelope.sent"))
                 return TypeEnum.EnvelopeSent;
@@ -268,6 +276,9 @@ namespace Sculdoc.Client.Generated.Model
             if (value.Equals("envelope.created"))
                 return TypeEnum.EnvelopeCreated;
 
+            if (value.Equals("envelope.updated"))
+                return TypeEnum.EnvelopeUpdated;
+
             if (value.Equals("envelope.sent"))
                 return TypeEnum.EnvelopeSent;
 
@@ -347,6 +358,9 @@ namespace Sculdoc.Client.Generated.Model
         {
             if (value == TypeEnum.EnvelopeCreated)
                 return "envelope.created";
+
+            if (value == TypeEnum.EnvelopeUpdated)
+                return "envelope.updated";
 
             if (value == TypeEnum.EnvelopeSent)
                 return "envelope.sent";

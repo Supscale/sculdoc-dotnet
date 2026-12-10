@@ -142,6 +142,7 @@ namespace Sculdoc.Client.Generated.Client
             _jsonOptions.Converters.Add(new SignEnvelopePlacedDocumentJsonConverter());
             _jsonOptions.Converters.Add(new SignEnvelopeStatusJsonConverter());
             _jsonOptions.Converters.Add(new SignEnvelopeStatusNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SignEnvelopeUpdateJsonConverter());
             _jsonOptions.Converters.Add(new SignEventJsonConverter());
             _jsonOptions.Converters.Add(new SignEventActorJsonConverter());
             _jsonOptions.Converters.Add(new SignFieldJsonConverter());
@@ -184,6 +185,7 @@ namespace Sculdoc.Client.Generated.Client
             _jsonOptions.Converters.Add(new SignRecipientInputJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientStatusJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientStatusNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SignRecipientUpdateJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientUrlJsonConverter());
             _jsonOptions.Converters.Add(new SignRoleJsonConverter());
             _jsonOptions.Converters.Add(new SignRoleNullableJsonConverter());

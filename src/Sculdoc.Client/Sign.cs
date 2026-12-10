@@ -18,6 +18,9 @@ public enum SignDocumentVersion
 	/// <summary>The document the recipients sign: page of signatures added, anchors masked.</summary>
 	Prepared,
 
+	/// <summary>The document as it stands, with the signatures applied so far (the final one once completed).</summary>
+	Current,
+
 	/// <summary>The PDF as it was uploaded or rendered.</summary>
 	Original,
 }
@@ -100,6 +103,19 @@ public sealed class SignClient
 	/// <param name="ct">Cancellation of the call.</param>
 	/// <exception cref="ConflictException"><c>sign.not_draft</c>: the envelope was already sent, or canceled.</exception>
 	public Task<SignEnvelope> SendAsync(string id, CancellationToken ct = default) => PostAsync<SignEnvelope>($"{Envelope(id)}/send", null, ct);
+
+	/// <summary>Changes a draft before it is sent: its terms and, when given, the whole list of its recipients.</summary>
+	/// <param name="id">Id of the envelope.</param>
+	/// <param name="update">The terms changed (the others stay); a recipient kept by its <c>Id</c> keeps its fields.</param>
+	/// <param name="ct">Cancellation of the call.</param>
+	/// <exception cref="ConflictException"><c>sign.not_draft</c>: the envelope was already sent.</exception>
+	public async Task<SignEnvelopePlaced> UpdateAsync(string id, SignEnvelopeUpdate update, CancellationToken ct = default)
+	{
+		using var response = await _client.SendContentAsync(HttpMethod.Patch, Envelope(id),
+			SculdocClient.JsonContent(RequestJson.SignEnvelopeUpdate(update)), "application/json", null, HttpCompletionOption.ResponseContentRead, ct)
+			.ConfigureAwait(false);
+		return await _client.ReadAsync<SignEnvelopePlaced>(response, ct).ConfigureAwait(false);
+	}
 
 	/// <summary>Places the fields of a draft by hand (they replace all its fields).</summary>
 	/// <param name="id">Id of the envelope.</param>
@@ -186,6 +202,7 @@ public sealed class SignClient
 
 	/// <summary>
 	/// A PDF of the envelope: <see cref="SignDocumentVersion.Final"/> (sealed, evidence file attached) once completed,
+	/// <see cref="SignDocumentVersion.Current"/> (as it stands, with the signatures applied so far),
 	/// <see cref="SignDocumentVersion.Prepared"/> (the document the recipients sign) or the
 	/// <see cref="SignDocumentVersion.Original"/>.
 	/// </summary>
@@ -197,6 +214,7 @@ public sealed class SignClient
 		var name = version switch
 		{
 			SignDocumentVersion.Prepared => "prepared",
+			SignDocumentVersion.Current => "current",
 			SignDocumentVersion.Original => "original",
 			_ => "final",
 		};

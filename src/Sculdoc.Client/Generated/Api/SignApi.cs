@@ -181,26 +181,26 @@ namespace Sculdoc.Client.Generated.Api
         Task<IGetSignEnvelopeApiResponse?> GetSignEnvelopeOrDefaultAsync(string id, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed
+        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed
         /// </summary>
         /// <remarks>
         /// 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)</param>
+        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetSignEnvelopeDocumentApiResponse"/>&gt;</returns>
         Task<IGetSignEnvelopeDocumentApiResponse> GetSignEnvelopeDocumentAsync(string id, Option<string> version = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed
+        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed
         /// </summary>
         /// <remarks>
         /// 
         /// </remarks>
         /// <param name="id"></param>
-        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)</param>
+        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetSignEnvelopeDocumentApiResponse"/>?&gt;</returns>
         Task<IGetSignEnvelopeDocumentApiResponse?> GetSignEnvelopeDocumentOrDefaultAsync(string id, Option<string> version = default, System.Threading.CancellationToken cancellationToken = default);
@@ -460,6 +460,31 @@ namespace Sculdoc.Client.Generated.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IUnblockSignRecipientOtpApiResponse"/>?&gt;</returns>
         Task<IUnblockSignRecipientOtpApiResponse?> UnblockSignRecipientOtpOrDefaultAsync(string id, string recipientId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Change a draft envelope before it is sent
+        /// </summary>
+        /// <remarks>
+        /// The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSignEnvelopeApiResponse"/>&gt;</returns>
+        Task<IUpdateSignEnvelopeApiResponse> UpdateSignEnvelopeAsync(string id, SignEnvelopeUpdate signEnvelopeUpdate, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Change a draft envelope before it is sent
+        /// </summary>
+        /// <remarks>
+        /// The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+        /// </remarks>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSignEnvelopeApiResponse"/>?&gt;</returns>
+        Task<IUpdateSignEnvelopeApiResponse?> UpdateSignEnvelopeOrDefaultAsync(string id, SignEnvelopeUpdate signEnvelopeUpdate, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -1291,6 +1316,54 @@ namespace Sculdoc.Client.Generated.Api
     }
 
     /// <summary>
+    /// The <see cref="IUpdateSignEnvelopeApiResponse"/>
+    /// </summary>
+    public interface IUpdateSignEnvelopeApiResponse : Sculdoc.Client.Generated.Client.IApiResponse, IOk<Sculdoc.Client.Generated.Model.SignEnvelopePlaced?>, IBadRequest<Sculdoc.Client.Generated.Model.Error?>, IUnauthorized<Sculdoc.Client.Generated.Model.Error?>, IForbidden<Sculdoc.Client.Generated.Model.Error?>, INotFound<Sculdoc.Client.Generated.Model.Error?>, IConflict<Sculdoc.Client.Generated.Model.Error?>, IUnprocessableContent<Sculdoc.Client.Generated.Model.Error?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+    }
+
+    /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
     public class SignApiEvents
@@ -1633,6 +1706,26 @@ namespace Sculdoc.Client.Generated.Api
         internal void ExecuteOnErrorUnblockSignRecipientOtp(Exception exception)
         {
             OnErrorUnblockSignRecipientOtp?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnUpdateSignEnvelope;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorUpdateSignEnvelope;
+
+        internal void ExecuteOnUpdateSignEnvelope(SignApi.UpdateSignEnvelopeApiResponse apiResponse)
+        {
+            OnUpdateSignEnvelope?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorUpdateSignEnvelope(Exception exception)
+        {
+            OnErrorUpdateSignEnvelope?.Invoke(this, new ExceptionEventArgs(exception));
         }
     }
 
@@ -5172,10 +5265,10 @@ namespace Sculdoc.Client.Generated.Api
         partial void OnErrorGetSignEnvelopeDocument(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<string> version);
 
         /// <summary>
-        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed 
+        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed 
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)</param>
+        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetSignEnvelopeDocumentApiResponse"/>&gt;</returns>
         public async Task<IGetSignEnvelopeDocumentApiResponse?> GetSignEnvelopeDocumentOrDefaultAsync(string id, Option<string> version = default, System.Threading.CancellationToken cancellationToken = default)
@@ -5191,11 +5284,11 @@ namespace Sculdoc.Client.Generated.Api
         }
 
         /// <summary>
-        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed 
+        /// The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)</param>
+        /// <param name="version">&#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetSignEnvelopeDocumentApiResponse"/>&gt;</returns>
         public async Task<IGetSignEnvelopeDocumentApiResponse> GetSignEnvelopeDocumentAsync(string id, Option<string> version = default, System.Threading.CancellationToken cancellationToken = default)
@@ -11241,6 +11334,591 @@ namespace Sculdoc.Client.Generated.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.SignEnvelope? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public Sculdoc.Client.Generated.Model.Error? BadRequest()
+            {
+                bool suppressDefault = false;
+                Sculdoc.Client.Generated.Model.Error? result = null;
+                OnBadRequest(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultBadRequest();
+                return result;
+            }
+
+            private Sculdoc.Client.Generated.Model.Error? DefaultBadRequest()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<Sculdoc.Client.Generated.Model.Error>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnBadRequest(ref bool suppressDefault, ref Sculdoc.Client.Generated.Model.Error? result);
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.Error? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public Sculdoc.Client.Generated.Model.Error? Unauthorized()
+            {
+                bool suppressDefault = false;
+                Sculdoc.Client.Generated.Model.Error? result = null;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private Sculdoc.Client.Generated.Model.Error? DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<Sculdoc.Client.Generated.Model.Error>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref Sculdoc.Client.Generated.Model.Error? result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.Error? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Sculdoc.Client.Generated.Model.Error? Forbidden()
+            {
+                bool suppressDefault = false;
+                Sculdoc.Client.Generated.Model.Error? result = null;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private Sculdoc.Client.Generated.Model.Error? DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Sculdoc.Client.Generated.Model.Error>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref Sculdoc.Client.Generated.Model.Error? result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.Error? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public Sculdoc.Client.Generated.Model.Error? NotFound()
+            {
+                bool suppressDefault = false;
+                Sculdoc.Client.Generated.Model.Error? result = null;
+                OnNotFound(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultNotFound();
+                return result;
+            }
+
+            private Sculdoc.Client.Generated.Model.Error? DefaultNotFound()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<Sculdoc.Client.Generated.Model.Error>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnNotFound(ref bool suppressDefault, ref Sculdoc.Client.Generated.Model.Error? result);
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.Error? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public Sculdoc.Client.Generated.Model.Error? Conflict()
+            {
+                bool suppressDefault = false;
+                Sculdoc.Client.Generated.Model.Error? result = null;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private Sculdoc.Client.Generated.Model.Error? DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<Sculdoc.Client.Generated.Model.Error>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref Sculdoc.Client.Generated.Model.Error? result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.Error? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public Sculdoc.Client.Generated.Model.Error? UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                Sculdoc.Client.Generated.Model.Error? result = null;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private Sculdoc.Client.Generated.Model.Error? DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<Sculdoc.Client.Generated.Model.Error>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref Sculdoc.Client.Generated.Model.Error? result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.Error? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatUpdateSignEnvelope(ref string id, SignEnvelopeUpdate signEnvelopeUpdate);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        /// <returns></returns>
+        private void ValidateUpdateSignEnvelope(string id, SignEnvelopeUpdate signEnvelopeUpdate)
+        {
+            if (id == null)
+                throw new ArgumentNullException(nameof(id));
+
+            if (signEnvelopeUpdate == null)
+                throw new ArgumentNullException(nameof(signEnvelopeUpdate));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        private void AfterUpdateSignEnvelopeDefaultImplementation(IUpdateSignEnvelopeApiResponse apiResponseLocalVar, string id, SignEnvelopeUpdate signEnvelopeUpdate)
+        {
+            bool suppressDefaultLog = false;
+            AfterUpdateSignEnvelope(ref suppressDefaultLog, apiResponseLocalVar, id, signEnvelopeUpdate);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        partial void AfterUpdateSignEnvelope(ref bool suppressDefaultLog, IUpdateSignEnvelopeApiResponse apiResponseLocalVar, string id, SignEnvelopeUpdate signEnvelopeUpdate);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        private void OnErrorUpdateSignEnvelopeDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, SignEnvelopeUpdate signEnvelopeUpdate)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorUpdateSignEnvelope(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, signEnvelopeUpdate);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        partial void OnErrorUpdateSignEnvelope(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, SignEnvelopeUpdate signEnvelopeUpdate);
+
+        /// <summary>
+        /// Change a draft envelope before it is sent The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSignEnvelopeApiResponse"/>&gt;</returns>
+        public async Task<IUpdateSignEnvelopeApiResponse?> UpdateSignEnvelopeOrDefaultAsync(string id, SignEnvelopeUpdate signEnvelopeUpdate, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await UpdateSignEnvelopeAsync(id, signEnvelopeUpdate, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Change a draft envelope before it is sent The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="id"></param>
+        /// <param name="signEnvelopeUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSignEnvelopeApiResponse"/>&gt;</returns>
+        public async Task<IUpdateSignEnvelopeApiResponse> UpdateSignEnvelopeAsync(string id, SignEnvelopeUpdate signEnvelopeUpdate, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateUpdateSignEnvelope(id, signEnvelopeUpdate);
+
+                FormatUpdateSignEnvelope(ref id, signEnvelopeUpdate);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/sign/envelopes/{id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/sign/envelopes/{id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (signEnvelopeUpdate as object) is Sculdoc.Client.Generated.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(signEnvelopeUpdate, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("x-api-key", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Patch;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        UpdateSignEnvelopeApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/sign/envelopes/{id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterUpdateSignEnvelopeDefaultImplementation(apiResponseLocalVar, id, signEnvelopeUpdate);
+
+                        Events.ExecuteOnUpdateSignEnvelope(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorUpdateSignEnvelopeDefaultImplementation(e, "/sign/envelopes/{id}", uriBuilderLocalVar.Path, id, signEnvelopeUpdate);
+                Events.ExecuteOnErrorUpdateSignEnvelope(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="UpdateSignEnvelopeApiResponse"/>
+        /// </summary>
+        public partial class UpdateSignEnvelopeApiResponse : Sculdoc.Client.Generated.Client.ApiResponse, IUpdateSignEnvelopeApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<SignApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="UpdateSignEnvelopeApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateSignEnvelopeApiResponse(ILogger<SignApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="UpdateSignEnvelopeApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateSignEnvelopeApiResponse(ILogger<SignApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Sculdoc.Client.Generated.Model.SignEnvelopePlaced? Ok()
+            {
+                bool suppressDefault = false;
+                Sculdoc.Client.Generated.Model.SignEnvelopePlaced? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private Sculdoc.Client.Generated.Model.SignEnvelopePlaced? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Sculdoc.Client.Generated.Model.SignEnvelopePlaced>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref Sculdoc.Client.Generated.Model.SignEnvelopePlaced? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out Sculdoc.Client.Generated.Model.SignEnvelopePlaced? result)
             {
                 result = null;
 
