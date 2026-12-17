@@ -118,69 +118,79 @@ namespace Sculdoc.Client.Generated.Model
             RecipientOtpUnblocked = 11,
 
             /// <summary>
+            /// Enum RecipientIdentityStarted for value: recipient.identity_started
+            /// </summary>
+            RecipientIdentityStarted = 12,
+
+            /// <summary>
+            /// Enum RecipientIdentityChecked for value: recipient.identity_checked
+            /// </summary>
+            RecipientIdentityChecked = 13,
+
+            /// <summary>
             /// Enum RecipientSignatureCaptured for value: recipient.signature_captured
             /// </summary>
-            RecipientSignatureCaptured = 12,
+            RecipientSignatureCaptured = 14,
 
             /// <summary>
             /// Enum RecipientSigned for value: recipient.signed
             /// </summary>
-            RecipientSigned = 13,
+            RecipientSigned = 15,
 
             /// <summary>
             /// Enum RecipientSignatureApplied for value: recipient.signature_applied
             /// </summary>
-            RecipientSignatureApplied = 14,
+            RecipientSignatureApplied = 16,
 
             /// <summary>
             /// Enum RecipientDeclined for value: recipient.declined
             /// </summary>
-            RecipientDeclined = 15,
+            RecipientDeclined = 17,
 
             /// <summary>
             /// Enum RecipientReassigned for value: recipient.reassigned
             /// </summary>
-            RecipientReassigned = 16,
+            RecipientReassigned = 18,
 
             /// <summary>
             /// Enum RecipientAttested for value: recipient.attested
             /// </summary>
-            RecipientAttested = 17,
+            RecipientAttested = 19,
 
             /// <summary>
             /// Enum RecipientLinkIssued for value: recipient.link_issued
             /// </summary>
-            RecipientLinkIssued = 18,
+            RecipientLinkIssued = 20,
 
             /// <summary>
             /// Enum EnvelopeReminded for value: envelope.reminded
             /// </summary>
-            EnvelopeReminded = 19,
+            EnvelopeReminded = 21,
 
             /// <summary>
             /// Enum EnvelopeDeclined for value: envelope.declined
             /// </summary>
-            EnvelopeDeclined = 20,
+            EnvelopeDeclined = 22,
 
             /// <summary>
             /// Enum EnvelopeCanceled for value: envelope.canceled
             /// </summary>
-            EnvelopeCanceled = 21,
+            EnvelopeCanceled = 23,
 
             /// <summary>
             /// Enum EnvelopeExpired for value: envelope.expired
             /// </summary>
-            EnvelopeExpired = 22,
+            EnvelopeExpired = 24,
 
             /// <summary>
             /// Enum EnvelopeCompleted for value: envelope.completed
             /// </summary>
-            EnvelopeCompleted = 23,
+            EnvelopeCompleted = 25,
 
             /// <summary>
             /// Enum EnvelopeDocumentsDeleted for value: envelope.documents_deleted
             /// </summary>
-            EnvelopeDocumentsDeleted = 24
+            EnvelopeDocumentsDeleted = 26
         }
 
         /// <summary>
@@ -223,6 +233,12 @@ namespace Sculdoc.Client.Generated.Model
 
             if (value.Equals("recipient.otp_unblocked"))
                 return TypeEnum.RecipientOtpUnblocked;
+
+            if (value.Equals("recipient.identity_started"))
+                return TypeEnum.RecipientIdentityStarted;
+
+            if (value.Equals("recipient.identity_checked"))
+                return TypeEnum.RecipientIdentityChecked;
 
             if (value.Equals("recipient.signature_captured"))
                 return TypeEnum.RecipientSignatureCaptured;
@@ -306,6 +322,12 @@ namespace Sculdoc.Client.Generated.Model
             if (value.Equals("recipient.otp_unblocked"))
                 return TypeEnum.RecipientOtpUnblocked;
 
+            if (value.Equals("recipient.identity_started"))
+                return TypeEnum.RecipientIdentityStarted;
+
+            if (value.Equals("recipient.identity_checked"))
+                return TypeEnum.RecipientIdentityChecked;
+
             if (value.Equals("recipient.signature_captured"))
                 return TypeEnum.RecipientSignatureCaptured;
 
@@ -388,6 +410,12 @@ namespace Sculdoc.Client.Generated.Model
 
             if (value == TypeEnum.RecipientOtpUnblocked)
                 return "recipient.otp_unblocked";
+
+            if (value == TypeEnum.RecipientIdentityStarted)
+                return "recipient.identity_started";
+
+            if (value == TypeEnum.RecipientIdentityChecked)
+                return "recipient.identity_checked";
 
             if (value == TypeEnum.RecipientSignatureCaptured)
                 return "recipient.signature_captured";

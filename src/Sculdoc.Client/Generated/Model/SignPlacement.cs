@@ -39,8 +39,9 @@ namespace Sculdoc.Client.Generated.Model
         /// <param name="warnings">&#x60;sign.anchor_missing&#x60;, &#x60;sign.anchor_ambiguous&#x60;, &#x60;sign.anchor_unknown&#x60;, &#x60;sign.anchor_invalid&#x60;, &#x60;sign.template_field_unknown&#x60;, &#x60;sign.fields_superseded&#x60;</param>
         /// <param name="hideAnchors">hideAnchors</param>
         /// <param name="signaturePage">signaturePage</param>
+        /// <param name="invisibleSignatures">The document declares PDF/UA (or was rendered in the &#x60;accessible&#x60; profile): it is signed without visible marks, to keep it accessible; the fields placed are not drawn, the signatures are listed on the page of signatures and in the verification</param>
         [JsonConstructor]
-        public SignPlacement(List<SignPlacementPageSizesInner> pageSizes, List<SignPlacementPdfFieldsInner> pdfFields, List<SignPlacementAnchorsInner> anchors, List<SignPlacementWarningsInner> warnings, bool hideAnchors, SignaturePageEnum signaturePage)
+        public SignPlacement(List<SignPlacementPageSizesInner> pageSizes, List<SignPlacementPdfFieldsInner> pdfFields, List<SignPlacementAnchorsInner> anchors, List<SignPlacementWarningsInner> warnings, bool hideAnchors, SignaturePageEnum signaturePage, bool invisibleSignatures)
         {
             PageSizes = pageSizes;
             PdfFields = pdfFields;
@@ -48,6 +49,7 @@ namespace Sculdoc.Client.Generated.Model
             Warnings = warnings;
             HideAnchors = hideAnchors;
             SignaturePage = signaturePage;
+            InvisibleSignatures = invisibleSignatures;
             OnCreated();
         }
 
@@ -172,6 +174,13 @@ namespace Sculdoc.Client.Generated.Model
         public bool HideAnchors { get; set; }
 
         /// <summary>
+        /// The document declares PDF/UA (or was rendered in the &#x60;accessible&#x60; profile): it is signed without visible marks, to keep it accessible; the fields placed are not drawn, the signatures are listed on the page of signatures and in the verification
+        /// </summary>
+        /// <value>The document declares PDF/UA (or was rendered in the &#x60;accessible&#x60; profile): it is signed without visible marks, to keep it accessible; the fields placed are not drawn, the signatures are listed on the page of signatures and in the verification</value>
+        [JsonPropertyName("invisibleSignatures")]
+        public bool InvisibleSignatures { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -185,6 +194,7 @@ namespace Sculdoc.Client.Generated.Model
             sb.Append("  Warnings: ").Append(Warnings).Append("\n");
             sb.Append("  HideAnchors: ").Append(HideAnchors).Append("\n");
             sb.Append("  SignaturePage: ").Append(SignaturePage).Append("\n");
+            sb.Append("  InvisibleSignatures: ").Append(InvisibleSignatures).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -238,6 +248,7 @@ namespace Sculdoc.Client.Generated.Model
             Option<List<SignPlacementWarningsInner>?> warnings = default;
             Option<bool?> hideAnchors = default;
             Option<SignPlacement.SignaturePageEnum?> signaturePage = default;
+            Option<bool?> invisibleSignatures = default;
 
             while (utf8JsonReader.Read())
             {
@@ -279,6 +290,9 @@ namespace Sculdoc.Client.Generated.Model
                                 signaturePage = new Option<SignPlacement.SignaturePageEnum?>(signaturePageValue);
                             }
                             break;
+                        case "invisibleSignatures":
+                            invisibleSignatures = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         default:
                             break;
                     }
@@ -303,6 +317,9 @@ namespace Sculdoc.Client.Generated.Model
             if (!signaturePage.IsSet)
                 throw new ArgumentException("Property is required for class SignPlacement.", nameof(signaturePage));
 
+            if (!invisibleSignatures.IsSet)
+                throw new ArgumentException("Property is required for class SignPlacement.", nameof(invisibleSignatures));
+
             if (pageSizes.IsSet && pageSizes.Value == null)
                 throw new ArgumentNullException(nameof(pageSizes), "Property is not nullable for class SignPlacement.");
 
@@ -321,7 +338,10 @@ namespace Sculdoc.Client.Generated.Model
             if (signaturePage.IsSet && signaturePage.Value == null)
                 throw new ArgumentNullException(nameof(signaturePage), "Property is not nullable for class SignPlacement.");
 
-            return new SignPlacement(pageSizes.Value!, pdfFields.Value!, anchors.Value!, warnings.Value!, hideAnchors.Value!.Value!, signaturePage.Value!.Value!);
+            if (invisibleSignatures.IsSet && invisibleSignatures.Value == null)
+                throw new ArgumentNullException(nameof(invisibleSignatures), "Property is not nullable for class SignPlacement.");
+
+            return new SignPlacement(pageSizes.Value!, pdfFields.Value!, anchors.Value!, warnings.Value!, hideAnchors.Value!.Value!, signaturePage.Value!.Value!, invisibleSignatures.Value!.Value!);
         }
 
         /// <summary>
@@ -372,6 +392,7 @@ namespace Sculdoc.Client.Generated.Model
 
             var signaturePageRawValue = SignPlacement.SignaturePageEnumToJsonValue(signPlacement.SignaturePage);
             writer.WriteString("signaturePage", signaturePageRawValue);
+            writer.WriteBoolean("invisibleSignatures", signPlacement.InvisibleSignatures);
         }
     }
 }

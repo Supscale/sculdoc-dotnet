@@ -315,6 +315,8 @@ namespace Sculdoc.Client.Generated.Client
                 return SignRecipientAppearance.KindEnumToJsonValue(signRecipientAppearanceKindEnum);
             if (obj is SignRecipientAttestation.IdDocumentTypeEnum signRecipientAttestationIdDocumentTypeEnum)
                 return SignRecipientAttestation.IdDocumentTypeEnumToJsonValue(signRecipientAttestationIdDocumentTypeEnum);
+            if (obj is SignRecipientIdentity.StatusEnum signRecipientIdentityStatusEnum)
+                return SignRecipientIdentity.StatusEnumToJsonValue(signRecipientIdentityStatusEnum);
             if (obj is SignRecipientInput.LevelEnum signRecipientInputLevelEnum)
                 return SignRecipientInput.LevelEnumToJsonValue(signRecipientInputLevelEnum);
             if (obj is SignRecipientStatus signRecipientStatus)
@@ -337,6 +339,8 @@ namespace Sculdoc.Client.Generated.Client
                 return SignVerifiedRecordSignersInner.RoleEnumToJsonValue(signVerifiedRecordSignersInnerRoleEnum);
             if (obj is SignVerifiedSignature.KindEnum signVerifiedSignatureKindEnum)
                 return SignVerifiedSignature.KindEnumToJsonValue(signVerifiedSignatureKindEnum);
+            if (obj is SignVerifiedSignature.SignedWithEnum signVerifiedSignatureSignedWithEnum)
+                return SignVerifiedSignature.SignedWithEnumToJsonValue(signVerifiedSignatureSignedWithEnum);
             if (obj is Verification.ResultEnum verificationResultEnum)
                 return Verification.ResultEnumToJsonValue(verificationResultEnum);
             if (obj is Verification.BasisEnum verificationBasisEnum)

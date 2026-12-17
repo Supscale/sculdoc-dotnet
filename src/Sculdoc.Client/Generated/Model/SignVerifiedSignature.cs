@@ -37,9 +37,10 @@ namespace Sculdoc.Client.Generated.Model
         /// <param name="valid">Cryptography and certificate path at the time of the signature</param>
         /// <param name="trusted">The certificate chains to a root of the platform</param>
         /// <param name="permitted">What changed after this signature is permitted (signatures, validation data)</param>
-        /// <param name="kind">&#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for</param>
+        /// <param name="kind">&#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for</param>
         /// <param name="field">field</param>
         /// <param name="recorded">The revision this signature closed is one we recorded</param>
+        /// <param name="signedWith">For a signature of a recipient: &#x60;recipient&#x60;, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); &#x60;platform&#x60;, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds</param>
         /// <param name="name">name</param>
         /// <param name="email">email</param>
         /// <param name="timestamp">timestamp</param>
@@ -49,7 +50,7 @@ namespace Sculdoc.Client.Generated.Model
         /// <param name="envelopeId">envelopeId</param>
         /// <param name="certificate">certificate</param>
         [JsonConstructor]
-        public SignVerifiedSignature(bool intact, bool valid, bool trusted, bool permitted, KindEnum kind, string field, bool recorded, string? name = default, string? email = default, DateTime? timestamp = default, string? role = default, string? level = default, string? identification = default, string? envelopeId = default, SignVerifiedSignatureCertificate? certificate = default)
+        public SignVerifiedSignature(bool intact, bool valid, bool trusted, bool permitted, KindEnum kind, string field, bool recorded, SignedWithEnum? signedWith = default, string? name = default, string? email = default, DateTime? timestamp = default, string? role = default, string? level = default, string? identification = default, string? envelopeId = default, SignVerifiedSignatureCertificate? certificate = default)
         {
             Intact = intact;
             Valid = valid;
@@ -58,6 +59,7 @@ namespace Sculdoc.Client.Generated.Model
             Kind = kind;
             Field = field;
             Recorded = recorded;
+            SignedWith = signedWith;
             Name = name;
             Email = email;
             Timestamp = timestamp;
@@ -72,9 +74,9 @@ namespace Sculdoc.Client.Generated.Model
         partial void OnCreated();
 
         /// <summary>
-        /// &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
+        /// &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
         /// </summary>
-        /// <value>&#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for</value>
+        /// <value>&#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for</value>
         public enum KindEnum
         {
             /// <summary>
@@ -167,11 +169,88 @@ namespace Sculdoc.Client.Generated.Model
         }
 
         /// <summary>
-        /// &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
+        /// &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
         /// </summary>
-        /// <value>&#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for</value>
+        /// <value>&#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for</value>
         [JsonPropertyName("kind")]
         public KindEnum Kind { get; set; }
+
+        /// <summary>
+        /// For a signature of a recipient: &#x60;recipient&#x60;, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); &#x60;platform&#x60;, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds
+        /// </summary>
+        /// <value>For a signature of a recipient: &#x60;recipient&#x60;, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); &#x60;platform&#x60;, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds</value>
+        public enum SignedWithEnum
+        {
+            /// <summary>
+            /// Enum Recipient for value: recipient
+            /// </summary>
+            Recipient = 1,
+
+            /// <summary>
+            /// Enum Platform for value: platform
+            /// </summary>
+            Platform = 2
+        }
+
+        /// <summary>
+        /// Returns a <see cref="SignedWithEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static SignedWithEnum SignedWithEnumFromString(string value)
+        {
+            if (value.Equals("recipient"))
+                return SignedWithEnum.Recipient;
+
+            if (value.Equals("platform"))
+                return SignedWithEnum.Platform;
+
+            throw new NotImplementedException($"Could not convert value to type SignedWithEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="SignedWithEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static SignedWithEnum? SignedWithEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("recipient"))
+                return SignedWithEnum.Recipient;
+
+            if (value.Equals("platform"))
+                return SignedWithEnum.Platform;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="SignedWithEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string? SignedWithEnumToJsonValue(SignedWithEnum? value)
+        {
+            if (value == null)
+                return null;
+
+            if (value == SignedWithEnum.Recipient)
+                return "recipient";
+
+            if (value == SignedWithEnum.Platform)
+                return "platform";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// For a signature of a recipient: &#x60;recipient&#x60;, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); &#x60;platform&#x60;, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds
+        /// </summary>
+        /// <value>For a signature of a recipient: &#x60;recipient&#x60;, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); &#x60;platform&#x60;, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds</value>
+        [JsonPropertyName("signedWith")]
+        public SignedWithEnum? SignedWith { get; set; }
 
         /// <summary>
         /// The signed bytes are unchanged
@@ -277,6 +356,7 @@ namespace Sculdoc.Client.Generated.Model
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Field: ").Append(Field).Append("\n");
             sb.Append("  Recorded: ").Append(Recorded).Append("\n");
+            sb.Append("  SignedWith: ").Append(SignedWith).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  Timestamp: ").Append(Timestamp).Append("\n");
@@ -344,6 +424,7 @@ namespace Sculdoc.Client.Generated.Model
             Option<SignVerifiedSignature.KindEnum?> kind = default;
             Option<string?> field = default;
             Option<bool?> recorded = default;
+            Option<SignVerifiedSignature.SignedWithEnum?> signedWith = default;
             Option<string?> name = default;
             Option<string?> email = default;
             Option<DateTime?> timestamp = default;
@@ -396,6 +477,18 @@ namespace Sculdoc.Client.Generated.Model
                         case "recorded":
                             recorded = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "signedWith":
+                            string? signedWithRawValue = utf8JsonReader.GetString();
+                            if (signedWithRawValue == null)
+                                signedWith = new Option<SignVerifiedSignature.SignedWithEnum?>(null);
+                            else
+                            {
+                                SignVerifiedSignature.SignedWithEnum? signedWithValue = SignVerifiedSignature.SignedWithEnumFromStringOrDefault(signedWithRawValue);
+                                if (signedWithValue == null)
+                                    throw new JsonException();
+                                signedWith = new Option<SignVerifiedSignature.SignedWithEnum?>(signedWithValue);
+                            }
+                            break;
                         case "name":
                             name = new Option<string?>(utf8JsonReader.GetString());
                             break;
@@ -447,6 +540,9 @@ namespace Sculdoc.Client.Generated.Model
             if (!recorded.IsSet)
                 throw new ArgumentException("Property is required for class SignVerifiedSignature.", nameof(recorded));
 
+            if (!signedWith.IsSet)
+                throw new ArgumentException("Property is required for class SignVerifiedSignature.", nameof(signedWith));
+
             if (!name.IsSet)
                 throw new ArgumentException("Property is required for class SignVerifiedSignature.", nameof(name));
 
@@ -492,7 +588,7 @@ namespace Sculdoc.Client.Generated.Model
             if (recorded.IsSet && recorded.Value == null)
                 throw new ArgumentNullException(nameof(recorded), "Property is not nullable for class SignVerifiedSignature.");
 
-            return new SignVerifiedSignature(intact.Value!.Value!, valid.Value!.Value!, trusted.Value!.Value!, permitted.Value!.Value!, kind.Value!.Value!, field.Value!, recorded.Value!.Value!, name.Value!, email.Value!, timestamp.Value!, role.Value!, level.Value!, identification.Value!, envelopeId.Value!, certificate.Value!);
+            return new SignVerifiedSignature(intact.Value!.Value!, valid.Value!.Value!, trusted.Value!.Value!, permitted.Value!.Value!, kind.Value!.Value!, field.Value!, recorded.Value!.Value!, signedWith.Value!, name.Value!, email.Value!, timestamp.Value!, role.Value!, level.Value!, identification.Value!, envelopeId.Value!, certificate.Value!);
         }
 
         /// <summary>
@@ -535,6 +631,12 @@ namespace Sculdoc.Client.Generated.Model
             writer.WriteString("field", signVerifiedSignature.Field);
 
             writer.WriteBoolean("recorded", signVerifiedSignature.Recorded);
+
+            var signedWithRawValue = SignVerifiedSignature.SignedWithEnumToJsonValue(signVerifiedSignature.SignedWith!.Value);
+            if (signedWithRawValue != null)
+                writer.WriteString("signedWith", signedWithRawValue);
+            else
+                writer.WriteNull("signedWith");
 
             if (signVerifiedSignature.Name != null)
                 writer.WriteString("name", signVerifiedSignature.Name);

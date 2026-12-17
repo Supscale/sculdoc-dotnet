@@ -34,7 +34,7 @@ public class SignTests
 		,"fields":[{"id":"fld_1","recipientId":"rcp_1","type":"signature","page":0,"box":[71.1,421.77,212.83,464.29],"source":"anchor","name":null}],
 		 "placement":{"pageSizes":[{"box":[0,0,595.28,841.89],"width":595.28,"height":841.89,"rotate":0,"cropBox":[0,0,595.28,841.89]}],
 		 "pdfFields":[],"anchors":[{"box":[71.1,453.98,133.74,464.29],"kind":"signature","page":0,"text":"{{sign:client}}","recipient":"client"}],
-		 "warnings":[],"hideAnchors":true,"signaturePage":"auto"}
+		 "warnings":[],"hideAnchors":true,"signaturePage":"auto","invisibleSignatures":false}
 		""";
 
 	private const string Journal =

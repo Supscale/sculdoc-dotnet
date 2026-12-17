@@ -33,7 +33,7 @@ namespace Sculdoc.Client.Generated.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ImportOptionsLlm" /> class.
         /// </summary>
-        /// <param name="model">model</param>
+        /// <param name="model">The model of the organization when the import was asked (&#x60;opus&#x60;: with its own provider)</param>
         [JsonConstructor]
         public ImportOptionsLlm(ModelEnum model)
         {
@@ -44,8 +44,9 @@ namespace Sculdoc.Client.Generated.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Defines Model
+        /// The model of the organization when the import was asked (&#x60;opus&#x60;: with its own provider)
         /// </summary>
+        /// <value>The model of the organization when the import was asked (&#x60;opus&#x60;: with its own provider)</value>
         public enum ModelEnum
         {
             /// <summary>
@@ -56,7 +57,12 @@ namespace Sculdoc.Client.Generated.Model
             /// <summary>
             /// Enum Haiku for value: haiku
             /// </summary>
-            Haiku = 2
+            Haiku = 2,
+
+            /// <summary>
+            /// Enum Opus for value: opus
+            /// </summary>
+            Opus = 3
         }
 
         /// <summary>
@@ -73,6 +79,9 @@ namespace Sculdoc.Client.Generated.Model
             if (value.Equals("haiku"))
                 return ModelEnum.Haiku;
 
+            if (value.Equals("opus"))
+                return ModelEnum.Opus;
+
             throw new NotImplementedException($"Could not convert value to type ModelEnum: '{value}'");
         }
 
@@ -88,6 +97,9 @@ namespace Sculdoc.Client.Generated.Model
 
             if (value.Equals("haiku"))
                 return ModelEnum.Haiku;
+
+            if (value.Equals("opus"))
+                return ModelEnum.Opus;
 
             return null;
         }
@@ -106,12 +118,16 @@ namespace Sculdoc.Client.Generated.Model
             if (value == ModelEnum.Haiku)
                 return "haiku";
 
+            if (value == ModelEnum.Opus)
+                return "opus";
+
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
 
         /// <summary>
-        /// Gets or Sets Model
+        /// The model of the organization when the import was asked (&#x60;opus&#x60;: with its own provider)
         /// </summary>
+        /// <value>The model of the organization when the import was asked (&#x60;opus&#x60;: with its own provider)</value>
         [JsonPropertyName("model")]
         public ModelEnum Model { get; set; }
 

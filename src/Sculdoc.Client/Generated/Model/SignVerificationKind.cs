@@ -26,9 +26,9 @@ using Sculdoc.Client.Generated.Client;
 namespace Sculdoc.Client.Generated.Model
 {
     /// <summary>
-    /// What Sculdoc checks before the signature: &#x60;email_link&#x60; (the personal link e-mailed; without it, the sender hands it over: signing URL or tablet), &#x60;email_code&#x60; (a one-time code e-mailed, entered on the signing page: access to the mailbox), &#x60;sms_code&#x60; (a one-time code by SMS: possession of the phone, not the identity), &#x60;identity&#x60; (an identity verification by a provider: refused, 422 &#x60;sign.verification_unavailable&#x60;, until one is connected)
+    /// What Sculdoc checks before the signature: &#x60;email_link&#x60; (the personal link e-mailed; without it, the sender hands it over: signing URL or tablet), &#x60;email_code&#x60; (a one-time code e-mailed, entered on the signing page: access to the mailbox), &#x60;sms_code&#x60; (a one-time code by SMS: possession of the phone, not the identity), &#x60;identity&#x60; (an identity verification by a provider, session 106: refused, 422 &#x60;sign.verification_unavailable&#x60;, where none is connected)
     /// </summary>
-    /// <value>What Sculdoc checks before the signature: &#x60;email_link&#x60; (the personal link e-mailed; without it, the sender hands it over: signing URL or tablet), &#x60;email_code&#x60; (a one-time code e-mailed, entered on the signing page: access to the mailbox), &#x60;sms_code&#x60; (a one-time code by SMS: possession of the phone, not the identity), &#x60;identity&#x60; (an identity verification by a provider: refused, 422 &#x60;sign.verification_unavailable&#x60;, until one is connected)</value>
+    /// <value>What Sculdoc checks before the signature: &#x60;email_link&#x60; (the personal link e-mailed; without it, the sender hands it over: signing URL or tablet), &#x60;email_code&#x60; (a one-time code e-mailed, entered on the signing page: access to the mailbox), &#x60;sms_code&#x60; (a one-time code by SMS: possession of the phone, not the identity), &#x60;identity&#x60; (an identity verification by a provider, session 106: refused, 422 &#x60;sign.verification_unavailable&#x60;, where none is connected)</value>
     public enum SignVerificationKind
     {
         /// <summary>

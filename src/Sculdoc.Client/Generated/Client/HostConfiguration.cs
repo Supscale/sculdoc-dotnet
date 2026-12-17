@@ -182,6 +182,7 @@ namespace Sculdoc.Client.Generated.Client
             _jsonOptions.Converters.Add(new SignRecipientJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientAppearanceJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientAttestationJsonConverter());
+            _jsonOptions.Converters.Add(new SignRecipientIdentityJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientInputJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientStatusJsonConverter());
             _jsonOptions.Converters.Add(new SignRecipientStatusNullableJsonConverter());

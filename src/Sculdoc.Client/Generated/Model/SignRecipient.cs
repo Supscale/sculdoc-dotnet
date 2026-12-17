@@ -52,12 +52,13 @@ namespace Sculdoc.Client.Generated.Model
         /// <param name="declinedAt">declinedAt</param>
         /// <param name="declineReason">declineReason</param>
         /// <param name="identification">Once signed: the link e-mailed (&#x60;email-link&#x60;), in person (&#x60;in-person&#x60;, identity attested by an operator), or the signing URL opened by the application of the sender (&#x60;sender-app&#x60;); then the one-time codes entered first: &#x60;+email-otp&#x60; (by e-mail, session 76), &#x60;+sms-otp&#x60; (by SMS)</param>
+        /// <param name="identity">identity</param>
         /// <param name="attestation">attestation</param>
         /// <param name="appearance">appearance</param>
         /// <param name="reassignedAt">When the address was last corrected</param>
         /// <param name="nextReminderAt">The next automatic reminder, if any</param>
         [JsonConstructor]
-        public SignRecipient(string id, string name, string email, SignRole role, int routingOrder, SignLevel level, List<SignVerificationKind> verifications, SignRecipientStatus status, bool otpBlocked, string? key = default, string? phone = default, SignPhoneSource? phoneSource = default, DateTime? sentAt = default, DateTime? viewedAt = default, DateTime? consentedAt = default, DateTime? signedAt = default, DateTime? declinedAt = default, string? declineReason = default, string? identification = default, SignRecipientAttestation? attestation = default, SignRecipientAppearance? appearance = default, DateTime? reassignedAt = default, DateTime? nextReminderAt = default)
+        public SignRecipient(string id, string name, string email, SignRole role, int routingOrder, SignLevel level, List<SignVerificationKind> verifications, SignRecipientStatus status, bool otpBlocked, string? key = default, string? phone = default, SignPhoneSource? phoneSource = default, DateTime? sentAt = default, DateTime? viewedAt = default, DateTime? consentedAt = default, DateTime? signedAt = default, DateTime? declinedAt = default, string? declineReason = default, string? identification = default, Option<SignRecipientIdentity?> identity = default, SignRecipientAttestation? attestation = default, SignRecipientAppearance? appearance = default, DateTime? reassignedAt = default, DateTime? nextReminderAt = default)
         {
             Id = id;
             Name = name;
@@ -78,6 +79,7 @@ namespace Sculdoc.Client.Generated.Model
             DeclinedAt = declinedAt;
             DeclineReason = declineReason;
             Identification = identification;
+            IdentityOption = identity;
             Attestation = attestation;
             Appearance = appearance;
             ReassignedAt = reassignedAt;
@@ -205,6 +207,19 @@ namespace Sculdoc.Client.Generated.Model
         public string? Identification { get; set; }
 
         /// <summary>
+        /// Used to track the state of Identity
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<SignRecipientIdentity?> IdentityOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Identity
+        /// </summary>
+        [JsonPropertyName("identity")]
+        public SignRecipientIdentity? Identity { get { return this.IdentityOption.Value; } set { this.IdentityOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets Attestation
         /// </summary>
         [JsonPropertyName("attestation")]
@@ -257,6 +272,7 @@ namespace Sculdoc.Client.Generated.Model
             sb.Append("  DeclinedAt: ").Append(DeclinedAt).Append("\n");
             sb.Append("  DeclineReason: ").Append(DeclineReason).Append("\n");
             sb.Append("  Identification: ").Append(Identification).Append("\n");
+            sb.Append("  Identity: ").Append(Identity).Append("\n");
             sb.Append("  Attestation: ").Append(Attestation).Append("\n");
             sb.Append("  Appearance: ").Append(Appearance).Append("\n");
             sb.Append("  ReassignedAt: ").Append(ReassignedAt).Append("\n");
@@ -374,6 +390,7 @@ namespace Sculdoc.Client.Generated.Model
             Option<DateTime?> declinedAt = default;
             Option<string?> declineReason = default;
             Option<string?> identification = default;
+            Option<SignRecipientIdentity?> identity = default;
             Option<SignRecipientAttestation?> attestation = default;
             Option<SignRecipientAppearance?> appearance = default;
             Option<DateTime?> reassignedAt = default;
@@ -450,6 +467,9 @@ namespace Sculdoc.Client.Generated.Model
                             break;
                         case "identification":
                             identification = new Option<string?>(utf8JsonReader.GetString());
+                            break;
+                        case "identity":
+                            identity = new Option<SignRecipientIdentity?>(JsonSerializer.Deserialize<SignRecipientIdentity>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "attestation":
                             attestation = new Option<SignRecipientAttestation?>(JsonSerializer.Deserialize<SignRecipientAttestation>(ref utf8JsonReader, jsonSerializerOptions));
@@ -565,7 +585,7 @@ namespace Sculdoc.Client.Generated.Model
             if (otpBlocked.IsSet && otpBlocked.Value == null)
                 throw new ArgumentNullException(nameof(otpBlocked), "Property is not nullable for class SignRecipient.");
 
-            return new SignRecipient(id.Value!, name.Value!, email.Value!, role.Value!.Value!, routingOrder.Value!.Value!, level.Value!.Value!, verifications.Value!, status.Value!.Value!, otpBlocked.Value!.Value!, key.Value!, phone.Value!, phoneSource.Value!, sentAt.Value!, viewedAt.Value!, consentedAt.Value!, signedAt.Value!, declinedAt.Value!, declineReason.Value!, identification.Value!, attestation.Value!, appearance.Value!, reassignedAt.Value!, nextReminderAt.Value!);
+            return new SignRecipient(id.Value!, name.Value!, email.Value!, role.Value!.Value!, routingOrder.Value!.Value!, level.Value!.Value!, verifications.Value!, status.Value!.Value!, otpBlocked.Value!.Value!, key.Value!, phone.Value!, phoneSource.Value!, sentAt.Value!, viewedAt.Value!, consentedAt.Value!, signedAt.Value!, declinedAt.Value!, declineReason.Value!, identification.Value!, identity, attestation.Value!, appearance.Value!, reassignedAt.Value!, nextReminderAt.Value!);
         }
 
         /// <summary>
@@ -681,6 +701,14 @@ namespace Sculdoc.Client.Generated.Model
             else
                 writer.WriteNull("identification");
 
+            if (signRecipient.IdentityOption.IsSet)
+                if (signRecipient.IdentityOption.Value != null)
+                {
+                    writer.WritePropertyName("identity");
+                    JsonSerializer.Serialize(writer, signRecipient.Identity, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("identity");
             if (signRecipient.Attestation != null)
             {
                 writer.WritePropertyName("attestation");

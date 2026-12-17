@@ -9,7 +9,7 @@
 		<AssemblyName>Sculdoc.Client</AssemblyName>
 		<PackageId>Sculdoc.Client</PackageId>
 		<!-- version: synced from package.json -->
-		<Version>0.5.0</Version>
+		<Version>0.6.0</Version>
 		<Authors>Supscale</Authors>
 		<Company>Supscale</Company>
 		<Product>Sculdoc</Product>
